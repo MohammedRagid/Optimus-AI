@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --background: #EEEEE4;
+    --foreground: #1B2B4B;
+    --primary: #1B2B4B;
+    --primary-foreground: #FFFFFF;
+    --secondary: #E8F0F5;
+    --secondary-foreground: #1B2B4B;
+    --accent: #4A7FA5;
+    --accent-foreground: #FFFFFF;
+    --muted: #A8C0D0;
+    --muted-foreground: #4A6080;
+    --card: rgba(255, 255, 255, 0.55);
+    --card-foreground: #1B2B4B;
+    --border: rgba(255, 255, 255, 0.4);
+    --input: rgba(255, 255, 255, 0.6);
+    --ring: #4A7FA5;
+    --radius: 9999px;
+    --font-sans: var(--font-dm-sans), sans-serif;
+    --font-serif: var(--font-fraunces), serif;
+}
+
+@layer base {
+    * {
+        box-sizing: border-box;
+        border-color: var(--border);
+    }
+
+    body {
+        background-color: rgb(238, 237, 228);
+        color: var(--foreground);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p {
+        margin: 0;
+    }
+}
+
+@layer utilities {
+    .font-serif {
+        font-family: var(--font-serif);
+    }
+
+    /* Glassmorphism input */
+    .glass-input {
+        background: rgba(255, 255, 255, 0.58);
+        backdrop-filter: blur(20px) saturate(1.4);
+        -webkit-backdrop-filter: blur(20px) saturate(1.4);
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        box-shadow:
+            0 8px 32px rgba(27, 43, 75, 0.08),
+            0 2px 8px rgba(27, 43, 75, 0.05),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .glass-input:focus-within {
+        background: rgba(255, 255, 255, 0.72);
+        border-color: rgba(255, 255, 255, 0.9);
+        box-shadow:
+            0 12px 40px rgba(27, 43, 75, 0.12),
+            0 4px 12px rgba(27, 43, 75, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    /* Glass chip */
+    .glass-chip {
+        background: rgba(255, 255, 255, 0.45);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        box-shadow: 0 2px 8px rgba(27, 43, 75, 0.06);
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-chip:hover {
+        background: rgba(255, 255, 255, 0.72);
+        border-color: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 4px 16px rgba(27, 43, 75, 0.1);
+        transform: translateY(-1px);
+    }
+
+    /* Glass nav button */
+    .glass-nav-btn {
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 2px 12px rgba(27, 43, 75, 0.08);
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-nav-btn:hover {
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 4px 20px rgba(27, 43, 75, 0.12);
+        transform: translateY(-1px);
+    }
+
+    /* Send button */
+    .send-btn {
+        background: var(--primary);
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .send-btn:hover {
+        background: #2A3F6A;
+        transform: scale(1.05);
+    }
+
+    /* Entrance animations */
+    .fade-in-up {
+        opacity: 0;
+        transform: translateY(24px);
+        animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .fade-in-scale {
+        opacity: 0;
+        transform: scale(0.92) translateY(16px);
+        animation: fadeInScale 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .fade-in {
+        opacity: 0;
+        animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    /* Learn more link */
+    .learn-more-link {
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .learn-more-link:hover {
+        opacity: 0.8;
+        transform: translateY(2px);
+    }
+
+    /* AI Icon pulse */
+    .icon-pulse {
+        animation: iconPulse 3s ease-in-out infinite;
+    }
+}
+
+/* Keyframes */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInScale {
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes iconPulse {
+
+    0%,
+    100% {
+        opacity: 0.9;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+@keyframes bounceArrow {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(4px);
+    }
+}
+
+.bounce-arrow {
+    animation: bounceArrow 2s ease-in-out infinite;
+}
+
+.bounce-arrow-right {
+    animation: bounceArrowRight 2s ease-in-out infinite;
+}
+
+@keyframes bounceArrowRight {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+}
