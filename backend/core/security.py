@@ -6,7 +6,7 @@ from typing import Literal
 
 from jose import JWTError, jwt
 
-from backend.core.config import settings
+from core.config import settings
 
 UserRole = Literal["user", "admin"]
 

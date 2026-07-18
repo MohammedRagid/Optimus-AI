@@ -14,9 +14,9 @@ from bson.errors import InvalidId
 from fastapi import APIRouter, Depends, HTTPException, Header
 from jose import JWTError
 
-from backend.core.security import decode_access_token
-from backend.database.mongo import get_db
-from backend.models.schemas import ConversationSummary, ConversationDetail
+from core.security import decode_access_token
+from database.mongo import get_db
+from models.schemas import ConversationSummary, ConversationDetail
 
 logger = logging.getLogger("conversations")
 router = APIRouter(prefix="/conversations", tags=["conversations"])

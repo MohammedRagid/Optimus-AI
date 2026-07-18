@@ -12,8 +12,8 @@ from fastapi import APIRouter, Header, HTTPException, status
 from jose import JWTError
 from pydantic import BaseModel
 
-from backend.core.security import decode_access_token
-from backend.database.mongo import get_db
+from core.security import decode_access_token
+from database.mongo import get_db
 
 router = APIRouter(prefix="/account", tags=["account"])
 

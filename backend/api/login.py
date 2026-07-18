@@ -8,18 +8,18 @@ from datetime import timezone
 from fastapi import APIRouter, HTTPException, status
 from pymongo.errors import PyMongoError
 
-from backend.core.config import settings
-from backend.core.security import create_access_token
-from backend.database.mongo import get_db
-from backend.models.schemas import (
+from core.config import settings
+from core.security import create_access_token
+from database.mongo import get_db
+from models.schemas import (
     AuthUser,
     SendOtpRequest,
     SendOtpResponse,
     VerifyOtpRequest,
     VerifyOtpResponse,
 )
-from backend.services.email_service import send_otp_email
-from backend.services.otp_service import create_and_store_otp, verify_otp
+from services.email_service import send_otp_email
+from services.otp_service import create_and_store_otp, verify_otp
 
 router = APIRouter(prefix="/auth/login", tags=["login"])
 

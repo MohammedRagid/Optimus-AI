@@ -13,7 +13,7 @@ import asyncio
 from concurrent.futures import ThreadPoolExecutor
 from groq import Groq
 
-from backend.agents.prompts import (
+from agents.prompts import (
     INTENT_ROUTER_PROMPT,
     MULTI_INTENT_ROUTER_PROMPT,
     AGGREGATOR_PROMPT,

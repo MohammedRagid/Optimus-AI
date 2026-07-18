@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 from motor.motor_asyncio import AsyncIOMotorClient
 
-from backend.core.config import settings
+from core.config import settings
 
 _client: AsyncIOMotorClient | None = None
 

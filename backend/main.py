@@ -11,17 +11,17 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from backend.api.signup import router as signup_router
-from backend.api.login import router as login_router
-from backend.api.chat import router as chat_router
-from backend.api.conversations import router as conversations_router
-from backend.api.admin_kb import router as admin_kb_router
-from backend.api.analytics import router as analytics_router
-from backend.api.account import router as account_router
-from backend.api.feedback import router as feedback_router
-from backend.core.config import settings
-from backend.database.mongo import get_client, init_indexes
-from backend.knowledge_base.ingest import build_index
+from api.signup import router as signup_router
+from api.login import router as login_router
+from api.chat import router as chat_router
+from api.conversations import router as conversations_router
+from api.admin_kb import router as admin_kb_router
+from api.analytics import router as analytics_router
+from api.account import router as account_router
+from api.feedback import router as feedback_router
+from core.config import settings
+from database.mongo import get_client, init_indexes
+from knowledge_base.ingest import build_index
 
 logger = logging.getLogger("main")
 logging.basicConfig(level=logging.INFO)
@@ -100,7 +100,7 @@ async def on_startup():
         # populated before any request arrives.  Without this, the first caller
         # (e.g. /admin/analytics) would trigger a cold SentenceTransformer load
         # concurrently with the still-starting process, causing a 500.
-        from backend.knowledge_base.retriever import _get_collection
+        from knowledge_base.retriever import _get_collection
         _get_collection()   # populates the cache; subsequent calls are free
         logger.info("✅ Retriever cache warmed.")
     except Exception as exc:

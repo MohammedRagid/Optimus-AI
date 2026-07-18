@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import HTTPException, status
 
-from backend.core.config import settings
+from core.config import settings
 
 
 def _hash_otp(otp: str) -> str:

@@ -4,7 +4,7 @@ knowledge_base/retriever.py
 Singleton wrapper around the ChromaDB collection.
 
 Usage:
-    from backend.knowledge_base.retriever import retrieve_context
+    from knowledge_base.retriever import retrieve_context
 
     context = retrieve_context("What is the refund policy?", n_results=4)
     # Returns a formatted string ready to inject into a system prompt.

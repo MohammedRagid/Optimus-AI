@@ -22,9 +22,9 @@ from fastapi import APIRouter, Depends, File, Header, HTTPException, UploadFile,
 from jose import JWTError
 from pydantic import BaseModel
 
-from backend.core.security import decode_access_token
-from backend.knowledge_base.ingest import build_index, PDF_DIR
-from backend.knowledge_base.retriever import bust_collection_cache
+from core.security import decode_access_token
+from knowledge_base.ingest import build_index, PDF_DIR
+from knowledge_base.retriever import bust_collection_cache
 
 logger = logging.getLogger("admin_kb")
 
@@ -105,7 +105,7 @@ def _reindex() -> int:
 @router.get("/documents", response_model=KBListResponse)
 async def list_documents(admin: str = Depends(require_admin)):
     """Return all PDFs currently in the knowledge base folder."""
-    from backend.knowledge_base.retriever import _get_collection  # lazy import
+    from knowledge_base.retriever import _get_collection  # lazy import
     try:
         count = _get_collection().count()
     except Exception:

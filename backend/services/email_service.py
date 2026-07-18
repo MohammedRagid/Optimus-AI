@@ -11,7 +11,7 @@ import smtplib
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
-from backend.core.config import settings
+from core.config import settings
 
 logger = logging.getLogger("email_service")
 logging.basicConfig(level=logging.INFO)

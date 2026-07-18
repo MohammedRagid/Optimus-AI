@@ -15,8 +15,8 @@ from fastapi import APIRouter, Header, HTTPException, status
 from jose import JWTError
 from pydantic import BaseModel
 
-from backend.core.security import decode_access_token
-from backend.database.mongo import get_db
+from core.security import decode_access_token
+from database.mongo import get_db
 
 logger = logging.getLogger("analytics")
 router = APIRouter(prefix="/admin", tags=["admin-analytics"])
@@ -165,8 +165,8 @@ async def get_analytics(authorization: Optional[str] = Header(default=None)):
     # ChromaDB — use get_kb_status() which NEVER triggers a cold initialization.
     # Calling _get_collection() directly here caused a 500 during the first ~60 s
     # after startup because the embedding model was still loading in on_startup.
-    from backend.knowledge_base.retriever import get_kb_status
-    from backend.knowledge_base.ingest import PDF_DIR
+    from knowledge_base.retriever import get_kb_status
+    from knowledge_base.ingest import PDF_DIR
     kb_info = get_kb_status()
     chroma_status = kb_info["state"]   # "ready" | "empty" | "not_initialized" | "unavailable"
     kb_docs = len(list(PDF_DIR.glob("*.pdf")))

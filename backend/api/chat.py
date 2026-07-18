@@ -22,15 +22,15 @@ from fastapi import APIRouter, Header, HTTPException
 from jose import JWTError
 from pydantic import BaseModel
 
-from backend.core.security import decode_access_token
-from backend.database.mongo import get_db
-from backend.agents.prompts import DEFAULT_AGENT
-from backend.agents.router import (
+from core.security import decode_access_token
+from database.mongo import get_db
+from agents.prompts import DEFAULT_AGENT
+from agents.router import (
     detect_intents,
     run_agents_parallel,
     aggregate_responses,
 )
-from backend.knowledge_base.retriever import retrieve_context
+from knowledge_base.retriever import retrieve_context
 
 logger = logging.getLogger("chat")
 
@@ -137,7 +137,7 @@ async def send_message(
     # ── Step 3: Fan out to all relevant agents (parallel for multi-intent) ────
     if len(agent_labels) == 1:
         # Fast path — single agent, no overhead
-        from backend.agents.router import _call_agent_safe
+        from agents.router import _call_agent_safe
         primary_label = agent_labels[0]
         _, response_text = _call_agent_safe(client, primary_label, groq_history, kb_context)
         if response_text is None:
