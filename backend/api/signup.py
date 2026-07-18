@@ -9,7 +9,7 @@ from fastapi import APIRouter, HTTPException, status
 from pymongo.errors import PyMongoError
 
 from core.config import settings
-from security import create_access_token
+from core.security import create_access_token
 from database.mongo import get_db
 from models.schemas import (
     AuthUser,
